@@ -7,9 +7,10 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from delegaciones.models import Delegacion
 from .forms import AtencionSolicitudForm, SolicitudVecinalForm, TipoSolicitudForm
-from .models import AtencionSolicitud, CodigoRecuperacion, SolicitudVecinal, TipoSolicitud
+from .models import CodigoRecuperacion, SolicitudVecinal, TipoSolicitud
 from .models import Vecino
 from .forms import VecinoForm
+from .services import registrar_atencion
 
 
 
@@ -102,11 +103,11 @@ def crear_atencion(request, pk):
     form = AtencionSolicitudForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         atencion = form.save(commit=False)
-        atencion.solicitud = solicitud
-        atencion.usuario = request.user
-        atencion.save()
-        solicitud.estado = atencion.estado
-        solicitud.save(update_fields=['estado'])
+        registrar_atencion(
+            atencion=atencion,
+            solicitud=solicitud,
+            usuario=request.user,
+        )
         messages.success(request, 'Atención registrada correctamente.')
         return redirect('solicitudes:detalle', pk=pk)
     return render(request, 'solicitudes/atencion_form.html', {'form': form, 'solicitud': solicitud})
