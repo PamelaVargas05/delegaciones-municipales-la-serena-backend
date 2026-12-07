@@ -1,312 +1,170 @@
-# PENDIENTES - Evaluación Sumativa 2
+# PENDIENTES — Evaluación 4 Backend
 
-## Estado actual del proyecto
+Documento de continuidad para Pamela y Valentina. Resume lo implementado, las verificaciones realizadas y las tareas que faltan para cerrar la evaluación.
 
-El proyecto se encuentra desplegado y funcionando en AWS EC2.
+> **Importante:** Valentina no necesita reconstruir la API. La implementación está en la rama indicada abajo. Su parte principal es revisar, probar la integración, registrar resultados y coordinar con Pamela las decisiones pendientes.
 
-### Infraestructura completada
+## 1. Estado del trabajo
 
-- [x] Instancia EC2 creada en Amazon Linux 2023.
-- [x] Python instalado.
-- [x] Entorno virtual creado en `/var/www/negocio/venv`.
-- [x] Git instalado.
-- [x] Proyecto clonado desde GitHub.
-- [x] Nginx instalado y funcionando.
-- [x] Gunicorn instalado y funcionando como servicio.
-- [x] MariaDB 10.11 instalada y funcionando.
-- [x] PHP instalado.
-- [x] PHP-FPM funcionando.
-- [x] phpMyAdmin instalado y accesible.
+La implementación de la API REST está realizada y publicada en:
 
----
+- Repositorio: `PamelaVargas05/delegaciones-municipales-la-serena-backend`
+- Rama: `feature/evaluacion4-api-pamela`
+- Commit inicial de la implementación: `f60b5f3`
 
-## Proyecto Django
+### Trabajo implementado por Pamela
 
-- [x] Proyecto Django funcionando.
-- [x] Apps existentes:
-  - `delegaciones`
-  - `solicitudes`
-- [x] Modelos creados.
-- [x] Migraciones creadas y aplicadas.
-- [x] Django conectado a MariaDB.
-- [x] Superusuario creado.
-- [x] Django Admin operativo.
-- [x] Archivos estáticos recopilados con `collectstatic`.
+- API REST para delegaciones y tipos de solicitud.
+- API REST para solicitudes vecinales y atenciones.
+- Autenticación JWT con access y refresh tokens.
+- Permisos y serializers diferenciados por perfil.
+- Manejo centralizado de errores.
+- Documentación OpenAPI y Swagger.
+- Pruebas automatizadas de la API.
+- Configuración de seguridad y plantillas de referencia para una futura preparación de producción.
+- Actualización de README y documentación técnica.
 
----
+### Verificaciones ya realizadas
 
-## Base de datos
+- [x] `python manage.py check`: aprobado.
+- [x] `python manage.py test`: 44 pruebas aprobadas en entorno local con base temporal.
+- [x] `pip check`: sin dependencias rotas.
+- [x] `python manage.py makemigrations --check --dry-run`: sin cambios de modelos detectados.
+- [x] `python manage.py spectacular --validate`: aprobado.
+- [x] `git diff --check`: sin errores.
+- [x] Swagger abrió correctamente en `/api/docs/`.
+- [x] `POST /api/token/` respondió HTTP 200 y entregó access y refresh.
+- [x] Swagger aceptó la autorización JWT.
+- [x] Se comprobó la conexión local con la base AWS mediante túnel SSH.
+- [x] El inicio de sesión web del administrador funcionó.
+- [x] En AWS, `showmigrations solicitudes` mostró aplicadas las migraciones 0001, 0002 y 0003.
 
-Base utilizada:
+**Distinción importante:** se comprobó la conexión local con la base de datos AWS, pero la nueva API de Evaluación 4 todavía no está desplegada en el servidor AWS. No asumir que Swagger abierto en `127.0.0.1` significa que la API ya está publicada en producción.
 
-```text
-delegaciones_db
+## 2. Cómo obtener la rama
 
+Valentina debe abrir una terminal en su copia del repositorio y ejecutar:
 
-PARA EL PHPMYADMIN
-django_user
-Admin1234
+```bash
+git fetch origin
+git switch -c feature/evaluacion4-api-pamela origin/feature/evaluacion4-api-pamela
+```
 
-Tablas principales creadas:
-delegaciones_delegacion
-delegaciones_meta
-solicitudes_vecino
-solicitudes_solicitudvecinal
-django_migrations
-django_admin_log
-django_session
-auth_user
+Si ya tiene creada esa rama:
 
-
-
-Registros de prueba creados
-Se crearon registros desde Django Admin:
-- [x] Delegación
-- [x] Meta
-- [x] Vecino
-- [x] Solicitud Vecinal
-La solicitud vecinal aparece correctamente en el frontend público.
-Frontend
-- [x] Diseño frontend personalizado.
-- [x] Bootstrap funcionando.
-- [x] Navbar institucional.
-- [x] Footer.
-- [x] Listado de solicitudes.
-- [x] Búsqueda.
-- [x] Filtro por delegación.
-- [x] Estados con badges.
-- [x] Detalle de solicitud.
-- [x] Formulario de nueva solicitud.
-- [x] Botones Modificar y Eliminar restringidos para usuarios públicos.
-Página actual:
-http://44.209.235.150/
-
-Django Admin:
-http://44.209.235.150/admin/
-
-phpMyAdmin:
-http://44.209.235.150/phpmyadmin/
-
-PENDIENTES
-1. Vista pública de Delegaciones
-Revisar si existe una vista pública de la app delegaciones.
-Si no existe, crear una vista que muestre:
-Nombre
-Dirección
-Teléfono
-Encargado
-
-Agregar navegación hacia esta vista desde el navbar.
-Mantener visibles los botones:
-Agregar
-Modificar
-Eliminar
-Buscar
-
-No es obligatorio que Modificar y Eliminar funcionen desde el frontend público.
-2. Probar CRUD completo en Django Admin
-Probar todas las entidades:
-Delegaciones
-- [ ] Crear
-- [ ] Visualizar
-- [ ] Modificar
-- [ ] Eliminar
-- [ ] Buscar
-Metas
-- [ ] Crear
-- [ ] Visualizar
-- [ ] Modificar
-- [ ] Eliminar
-Vecinos
-- [ ] Crear
-- [ ] Visualizar
-- [ ] Modificar
-- [ ] Eliminar
-- [ ] Buscar
-Solicitudes Vecinales
-- [ ] Crear
-- [ ] Visualizar
-- [ ] Modificar
-- [ ] Eliminar
-- [ ] Buscar por folio
-- [ ] Buscar por RUT
-- [ ] Buscar por ciudadano
-- [ ] Filtrar por estado
-- [ ] Filtrar por delegación
-3. Revisar requirements.txt
-Confirmar que tenga al menos:
-Django
-python-dotenv
-mysqlclient
-gunicorn
-
-Las versiones deberían quedar fijadas.
-4. Configuración final de producción
-Al finalizar todas las pruebas, cambiar en AWS:
-DEBUG=False
-
-Verificar que:
-ALLOWED_HOSTS=44.209.235.150,127.0.0.1,localhost
-
-Después reiniciar Gunicorn:
-sudo systemctl restart gunicorn
-
-Verificar:
-sudo systemctl status gunicorn --no-pager
-
-5. Revisar servicios AWS antes de la presentación
-Entrar a AWS y ejecutar:
-cd /var/www/negocio
-source venv/bin/activate
-
-Después:
-sudo systemctl status mariadb --no-pager
-sudo systemctl status gunicorn --no-pager
-sudo systemctl status nginx --no-pager
-sudo systemctl status php-fpm --no-pager
-python manage.py check
-
-Todos los servicios deben aparecer:
-active (running)
-
-6. Actualizar proyecto desde GitHub
-Si se hacen cambios en Visual Studio Code:
-En computador local
-git add .
-git commit -m "descripcion del cambio"
-git push
-
-En AWS
-cd /var/www/negocio
+```bash
+git switch feature/evaluacion4-api-pamela
 git pull
-sudo systemctl restart gunicorn
+```
 
-Si se cambian archivos estáticos:
-python manage.py collectstatic --noinput
-sudo systemctl restart nginx
+Después debe leer también `HANDOFF_PARA_VALENTINA.md`, que contiene el detalle técnico de endpoints, permisos, decisiones y archivos implementados.
 
-Si se modifican modelos:
-python manage.py makemigrations
-python manage.py migrate
+## 3. Pendientes de Valentina: validación e integración
 
-7. Evidencias obligatorias para la evaluación
-Tomar capturas de:
-AWS
-- [ ] Instancia EC2 en ejecución.
-- [ ] IP pública.
-- [ ] Terminal de Amazon Linux.
-- [ ] Entorno virtual activo.
-- [ ] Gunicorn active (running).
-- [ ] Nginx active (running).
-- [ ] MariaDB active (running).
-- [ ] Aplicación funcionando desde la IP pública.
-GitHub
-- [ ] Repositorio.
-- [ ] Historial de commits.
-- [ ] README.
-- [ ] .gitignore.
-- [ ] Evidencia de git clone en EC2.
-Django
-- [ ] models.py.
-- [ ] Migraciones.
-- [ ] showmigrations.
-- [ ] Django Admin.
-- [ ] CRUD.
-- [ ] Frontend.
-- [ ] Solicitudes obtenidas mediante ORM.
-phpMyAdmin
-- [ ] Base delegaciones_db.
-- [ ] Lista de tablas.
-- [ ] Estructura de tablas.
-- [ ] Registros almacenados.
-- [ ] Relación entre SolicitudVecinal y Delegación.
-Inteligencia Artificial
-- [ ] Prompts utilizados.
-- [ ] Respuestas obtenidas.
-- [ ] Evidencia de uso de ChatGPT/Copilot.
-- [ ] Explicar qué partes del proyecto fueron apoyadas por IA.
-8. Documento técnico
-Crear documento Word o PDF con:
-Descripción del proyecto
-- Objetivo.
-- Problemática.
-- Sistema de gestión de Delegaciones Municipales de La Serena.
-Arquitectura
-- Proyecto Django.
-- Apps delegaciones y solicitudes.
-- Modelos.
-- ForeignKey.
-- MariaDB.
-- Django ORM.
-- Gunicorn.
-- Nginx.
-- AWS EC2.
-Evidencias
-Agregar las capturas indicadas anteriormente.
-IA
-Incluir prompts utilizados y explicar cómo fueron aplicados.
-9. Seguridad final
-Antes de entregar:
-- [ ] Confirmar que .env NO esté en GitHub.
-- [ ] Confirmar que db.sqlite3 NO esté en GitHub.
-- [ ] Confirmar que .venv NO esté en GitHub.
-- [ ] No publicar contraseñas.
-- [ ] No publicar SECRET_KEY.
-- [ ] Mantener credenciales solo en .env.
-Comandos útiles
-Activar entorno:
-cd /var/www/negocio
-source venv/bin/activate
+### A. Preparar y comprobar el entorno
 
-Verificar Django:
+- [ ] Instalar las dependencias declaradas en `requirements.txt` dentro de su entorno virtual.
+- [ ] Configurar sus propias variables de entorno; no copiar secretos de otra persona.
+- [ ] Ejecutar las pruebas en entorno local/de pruebas, nunca contra la base de producción.
+- [ ] Confirmar que el proyecto y Swagger inician correctamente.
+
+Comandos de revisión:
+
+```bash
 python manage.py check
+python manage.py test
+pip check
+python manage.py makemigrations --check --dry-run
+python manage.py spectacular --validate
+```
 
-Ver migraciones:
-python manage.py showmigrations
+**Cuidado:** antes de ejecutar `python manage.py test`, confirmar que la configuración use SQLite/base temporal y no la base AWS. No ejecutar la suite de pruebas contra producción.
 
-Ver servicios:
-sudo systemctl status mariadb --no-pager
-sudo systemctl status gunicorn --no-pager
-sudo systemctl status nginx --no-pager
-sudo systemctl status php-fpm --no-pager
+### B. Probar autenticación y Swagger
 
-Reiniciar servicios:
-sudo systemctl restart gunicorn
-sudo systemctl restart nginx
-sudo systemctl restart mariadb
-sudo systemctl restart php-fpm
+- [ ] Abrir `/api/docs/` y comprobar que se muestra Swagger.
+- [ ] Probar `POST /api/token/` con una cuenta de prueba autorizada.
+- [ ] Probar `POST /api/token/refresh/`.
+- [ ] Autorizar Swagger usando el access token.
+- [ ] Confirmar que una petición protegida sin token sea rechazada.
+- [ ] Confirmar que tokens inválidos o expirados sean rechazados.
 
-Actualizar desde GitHub:
-git pull
+No guardar ni compartir contraseñas, access tokens, refresh tokens ni claves en capturas, archivos o mensajes.
 
-Estado general
-AWS EC2              ✅
-GitHub                ✅
-MariaDB               ✅
-Django ORM            ✅
-Migraciones           ✅
-Django Admin          ✅
-Gunicorn              ✅
-Nginx                 ✅
-Frontend solicitudes  ✅
-phpMyAdmin            ✅
+### C. Probar endpoints con datos aislados
 
-Frontend delegaciones ⬜ se creo views.py / agregue ruta lista_delegaciones al urls.py / agregue el enlace al base.html 
-CRUD Admin final      ⬜ / nose si falta algo mas 
-DEBUG=False           ⬜
-Capturas entrega      ⬜
-Documento técnico     ⬜ / lo hago yo ahora 
-Presentación final    ⬜
+Realizar las pruebas en un entorno local/de pruebas con registros ficticios. No eliminar ni modificar datos reales de vecinos.
 
+- [ ] Delegaciones: GET, POST, GET por ID, PUT y DELETE.
+- [ ] Tipos de solicitud: GET, POST, GET por ID, PUT y DELETE.
+- [ ] Solicitudes: GET, POST, GET por ID, PUT y DELETE.
+- [ ] Atenciones: listar, crear para una solicitud y consultar detalle/historial.
+- [ ] Confirmar que las eliminaciones bloqueadas por relaciones respondan `409 Conflict`.
+- [ ] Confirmar que una solicitud con atenciones no pueda eliminarse.
+- [ ] Confirmar que el responsable de una atención se asigne desde el usuario autenticado.
 
-Después de guardarlo, súbelo también a GitHub:
+### D. Validar permisos y privacidad
 
-```powershell
-git add PENDIENTES.md
-git commit -m "docs: agregar pendientes para continuidad del proyecto"
-git push
+- [ ] Probar con una cuenta Administrador.
+- [ ] Probar con una cuenta Supervisor.
+- [ ] Probar con una cuenta Administrativo.
+- [ ] Verificar las operaciones permitidas según los permisos Django de cada perfil.
+- [ ] Confirmar que los perfiles no administrativos no reciban campos personales/administrativos restringidos.
+- [ ] Confirmar que los endpoints protegidos rechacen usuarios no autenticados.
 
-Los prompts eso despues de te mando captura jeje avisame cualquier cosa, igual te lo deje casi listo, son cosas simples que faltan modifaciones como el frontend para que se vea mas bonitos y el crud pero no se si habia que hacerlo por eso lo deje como pendiente
+No cambiar grupos, permisos ni membresías de usuarios reales durante estas pruebas.
 
+### E. Comprobar que la web anterior siga funcionando
 
-Te detalle los cambios que le hice, el CRUD ni lo toque (creo), si me mande una caga avisame :p
+- [ ] Probar inicio y cierre de sesión web.
+- [ ] Revisar las vistas principales existentes.
+- [ ] Confirmar que la autenticación por sesión sigue funcionando.
+- [ ] Registrar cualquier error encontrado y coordinar los cambios con Pamela.
+
+## 4. Decisiones que Pamela y Valentina deben acordar
+
+- [ ] **Perfil Usuario:** actualmente el proyecto contempla Administrador, Supervisor y Administrativo; no hay un grupo Usuario formal. Decidir si se necesita, quién lo administrará y qué permisos tendrá. Hasta acordarlo, mantener `API_USER_GROUP` vacío y no crear grupos ni asignar usuarios.
+- [ ] **Modificar o eliminar atenciones:** actualmente no se habilitó editar ni eliminar atenciones para proteger el historial. Definir reglas de negocio antes de agregar PUT, PATCH o DELETE.
+- [ ] **Compatibilidad de dependencias:** revisar la compatibilidad documentada de Django, Django REST Framework y SimpleJWT antes de actualizar versiones o desplegar. Si se modifica alguna dependencia, repetir las pruebas.
+
+## 5. Despliegue en AWS — pendiente de autorización
+
+La API nueva de Evaluación 4 todavía no está desplegada en AWS. Antes de hacerlo:
+
+- [ ] Acordar quién autoriza y ejecuta el despliegue.
+- [ ] Confirmar dominio, HTTPS/TLS, hosts permitidos y configuración real de Nginx/Gunicorn.
+- [ ] Configurar secretos y variables de entorno fuera del repositorio, con permisos restringidos.
+- [ ] Confirmar las dependencias del sistema necesarias para `mysqlclient`.
+- [ ] Respaldar la base de datos de destino.
+- [ ] Volver a consultar el estado real de las migraciones y revisar el plan antes de aplicar cambios.
+- [ ] Aplicar únicamente cambios aprobados y en una ventana coordinada.
+- [ ] Ejecutar `collectstatic` cuando corresponda y verificar los servicios.
+- [ ] Probar la API y la web después del despliegue.
+
+La comprobación realizada el 7 de diciembre de 2026 mostró que en AWS las migraciones de `solicitudes` 0001, 0002 y 0003 estaban aplicadas. Verificar nuevamente antes de cualquier despliegue; el estado de SQLite local puede ser distinto.
+
+No desplegar plantillas con valores de ejemplo, no inventar dominios ni certificados y no ejecutar migraciones en producción sin respaldo y autorización.
+
+## 6. Evidencias que debe dejar Valentina
+
+- [ ] Lista de pruebas realizadas y resultado de cada una.
+- [ ] Capturas de Swagger y respuestas representativas, ocultando tokens y datos personales.
+- [ ] Resultado de pruebas de permisos por perfil.
+- [ ] Confirmación de que la web anterior sigue funcionando.
+- [ ] Lista de errores encontrados y cambios requeridos, si los hay.
+- [ ] Acuerdos tomados con Pamela sobre el perfil Usuario y las reglas de atenciones.
+- [ ] Estado del despliegue: pendiente o realizado con autorización y evidencia.
+
+## 7. Coordinación de equipo
+
+- Pamela implementó la API y dejó los cambios en la rama publicada.
+- Valentina debe encargarse de la revisión de integración, validación y evidencias indicadas en este documento.
+- Las decisiones funcionales, los cambios de permisos y cualquier acción sobre AWS deben acordarse entre ambas.
+- No rehacer la API, no descartar cambios existentes y no trabajar directamente sobre `main` sin coordinación.
+
+## 8. Seguridad de credenciales
+
+- [ ] Confirmar que `.env`, bases de datos locales y entornos virtuales estén excluidos de Git.
+- [ ] No publicar contraseñas, tokens, claves privadas ni `SECRET_KEY`.
+- [ ] Mantener las credenciales únicamente en variables de entorno/archivos locales protegidos.
+- [ ] Si una credencial real fue incluida anteriormente en un archivo o commit de Git, cambiarla. Borrar el texto del archivo actual no elimina el secreto del historial de Git.
